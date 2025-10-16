@@ -11,6 +11,7 @@ export class PageMesTypeObjet extends Page
         super( template ) ;
 
         this.liste = liste ;
+        this.index = 0 ;
         this.ctrl = new Controler() ;
     }
 
@@ -18,8 +19,26 @@ export class PageMesTypeObjet extends Page
     {
         await this.render( mainElement ) ;
 
+        mainElement.getElementsByClassName( "Next")[0].addEventListener( "click", ()=>
+        {
+            if( this.index < this.liste.length-1 )
+            {
+                this.index++ ;
+                this.ctrl.updateAllViews( this.liste[this.index] ) ;
+            }
+        }) ;
+
+        mainElement.getElementsByClassName( "Previous")[0].addEventListener( "click", ()=>
+        {
+            if( this.index > 0 )
+            {
+                this.index-- ;
+                this.ctrl.updateAllViews( this.liste[this.index] ) ;
+            }
+        }) ;
+
         this.ctrl.addView( new FormMesTypeObjet( "FormMesTypeObjet")) ;
-        this.ctrl.updateAllViews( this.liste[0] ) ;
+        this.ctrl.updateAllViews( this.liste[this.index] ) ;
     }
 
     async remove()
