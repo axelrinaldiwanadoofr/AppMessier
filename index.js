@@ -5,6 +5,7 @@ import { Controler } from "./src/mvc/Controler" ;
 import { SqlDb } from "./src/db/SqlDb" ;
 
 let sqlDb = new SqlDb( "src/php/dbSrv.php", "messier" ) ;
+DbMesTypeObjet.setDb( sqlDb ) ;
 
 // Charge tous les types d'objet Messier
 let liste_mes_typeobjet = [] ;

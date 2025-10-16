@@ -1,5 +1,6 @@
 
 import { Modele } from "../mvc/Modele";
+import { SqlDb } from "../db/SqlDb" ;
 
 export class MesTypeObjet extends Modele
 {
@@ -24,4 +25,20 @@ export class DbMesTypeObjet
     {
         return new MesTypeObjet( jsonData["code"], jsonData["libelle"] ) ;
     }
+
+    static update( typeObjet )
+    {
+        if( DbMesTypeObjet.db )
+        {
+            let sql = "update typeobjet set libelle='" + typeObjet.libelle + "' where code = '" + typeObjet.code + "'" ;
+            this.db.exec( sql ) ;
+        }
+    }
+
+    static setDb( db )
+    {
+        DbMesTypeObjet.db = db ;
+    }
+
+    static db ;
 }

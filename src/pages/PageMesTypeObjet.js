@@ -1,5 +1,5 @@
 import {Page} from "./Page" ;
-import {MesTypeObjet } from "../messier/MesTypeObjet"
+import {MesTypeObjet, DbMesTypeObjet } from "../messier/MesTypeObjet"
 import {Controler} from "../mvc/Controler" ;
 import { FormMesTypeObjet } from "../ihm/FormMesTypeObjet";
 //import { liste_mes_typeobjet } from "../../index";
@@ -35,6 +35,11 @@ export class PageMesTypeObjet extends Page
                 this.index-- ;
                 this.ctrl.updateAllViews( this.liste[this.index] ) ;
             }
+        }) ;
+
+        mainElement.getElementsByClassName( "Save")[0].addEventListener( "click", ()=>
+        {
+            DbMesTypeObjet.update( this.liste[this.index] ) ;
         }) ;
 
         this.ctrl.addView( new FormMesTypeObjet( "FormMesTypeObjet")) ;
