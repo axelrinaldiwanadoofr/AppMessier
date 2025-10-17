@@ -3,10 +3,10 @@
 
     try 
     {
-        if(!empty($_GET['sql']) && !empty( $_GET["dbName"]) )
+        if(!empty($_POST['sql']) && !empty( $_POST["dbName"]) )
         {
-            $sql = $_GET['sql'] ;
-            $dbName = $_GET["dbName"] ;
+            $sql = $_POST['sql'] ;
+            $dbName = $_POST["dbName"] ;
 
             //On crée une requête SQL préparée
             $commande = Connexion::getInstance( $dbName )->prepare($sql);
